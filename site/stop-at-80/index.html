@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop at 80: a scooter charger that stops itself</title>
+<meta name="description" content="Add a voltage relay to a stock e-scooter charger so it stops near 80% every night. Wiring, settings, tests and drawings.">
+<link rel="canonical" href="https://builds.rathan.me/stop-at-80/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://builds.rathan.me/stop-at-80/">
+<meta property="og:title" content="Stop at 80: a scooter charger that stops itself">
+<meta property="og:description" content="Add a voltage relay to a stock e-scooter charger so it stops near 80% every night. Wiring, settings, tests and drawings.">
+<meta property="og:image" content="https://builds.rathan.me/og/stop-at-80.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A scooter charger with a voltage relay module mounted on top, its red display reading 48.5 volts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles/soft-syntax.css">
+<link rel="stylesheet" href="/styles/builds.css">
+</head>
+<body>
+<main class="wrap prose">
+<div class="bar"><a class="cmt" href="/"># ← builds</a><span class="cmt">23 Dec 2026</span></div>
+<h1>Stop at 80</h1>
+<p class="dek">Add one voltage relay to a stock scooter charger, and it stops near 80% every night.</p>
+<figure class="wide">
+<a href="img/01-finished.webp"><img src="img/01-finished.webp" width="1600" height="1066" alt="The finished charger: a black relay module on top of the charger brick, display reading 48.5, with orange lever connectors beside it." decoding="async"></a>
+<figcaption>The finished charger, partway through a charge. The display shows battery voltage.</figcaption>
+</figure>
+<h2>Why stop at 80%</h2>
+<p>Newer iPhones have a charge limit in Settings, and so do many electric cars. Some Segway scooters have one in their app. Plenty of e-scooters and e-bikes still don’t, even though the battery is one of the most expensive parts.</p>
+<p>The case for a limit is good. Researchers at Chalmers University of Technology cycled lithium-ion cells for three years in different charge ranges. In the ageing model they built from that data, a cell used between 0 and 50% lasted more than twice as many cycles as one used between 40 and 90%, at the same depth and rate. Their conclusion: there is “huge potential for prolonging the battery lifetime by avoiding high SOC values.” SOC is state of charge.</p>
+<p>That means a later replacement, and more of the original range left as the scooter ages. When you need to go a long way, you can still charge to 100%. Doing that once in a while is fine. The habit to avoid is filling it every night and leaving it full.</p>
+<p class="src">Source: Wikner and Thiringer, <a href="https://doi.org/10.3390/app8101825">Extending Battery Lifetime by Avoiding High SOC</a>, <i>Applied Sciences</i> 8(10), 2018. They tested car-battery pouch cells, not scooter packs, so expect the same direction rather than the same numbers. The study supports avoiding the top of the range. It didn’t find that low charge was harder on the cells, so the 20% end of the usual “20 to 80” advice is mostly about not getting stranded.</p>
+
+<h2>Is this right for your scooter?</h2>
+<p>These settings are for a NAVEE GT3: a 13-cell, 46.8 V pack with a 54.6 V, 1.5 A charger. Read the label on yours first.</p>
+<ul>
+<li><b>Charger says 54.6 V and 1.5 A or close:</b> the wiring and settings below apply. You will still tune the last few tenths of a volt.</li>
+<li><b>Any other voltage:</b> the wiring idea carries over, but the numbers don’t. Don’t copy 52.4.</li>
+<li><b>More than two wires in the charger’s output cord:</b> stop. The extra wire may be how the scooter and charger talk to each other.</li>
+</ul>
+<figure class="tall">
+<a href="img/02-charger-label.webp"><img src="img/02-charger-label.webp" width="640" height="1130" alt="Charger label: output 54.6 volts DC, 1.5 amps, centre positive." loading="lazy" decoding="async"></a>
+<figcaption>The three things to look for: output voltage, output current and the plug polarity symbol.</figcaption>
+</figure>
+<div class="note"><p><b>Before you start.</b> This is a modification to a lithium battery charger, and you do it at your own risk.</p>
+<ul>
+<li>It can void the charger’s and the scooter’s warranty.</li>
+<li>Work only with the wall plug and the scooter both disconnected.</li>
+<li>Cut only the low-voltage output cord. Never open the charger brick or touch the wall side.</li>
+<li>Charge where you can see it until it has passed the tests below.</li>
+</ul></div>
+
+<h2>Parts</h2>
+<div class="scroll"><table>
+<tr><th>Part</th><th>What to look for</th></tr>
+<tr><td>Voltage relay module</td><td>“A30 Controller” on the cover. Sold as a “DC 0–99.9V voltage monitor relay module”. Its supply range must include your charger’s voltage; this one is listed at 6–80 V.</td></tr>
+<tr><td>Lever connectors</td><td>One 1-in, 3-out for +. One 1-in, 2-out for −.</td></tr>
+<tr><td>Hookup wire</td><td>Three short red pieces and one short black piece.</td></tr>
+<tr><td>Hook-and-loop strips</td><td>Holds the module and connectors to the charger.</td></tr>
+<tr><td>Inline fuse (optional)</td><td>2–3 A, rated for at least 60 V DC. Not in the build pictured. The charger limits its own output, but not current coming back from the battery.</td></tr>
+</table></div>
+<p>You also need a multimeter, wire strippers and a small screwdriver.</p>
+
+<h2>Wiring</h2>
+<figure class="wide sheet">
+<a href="img/sheet-1-wiring.svg"><img src="img/sheet-1-wiring.svg" width="1200" height="850" alt="Wiring diagram. Charger plus feeds Power+, Volt+ and COM. NC goes to scooter plus. Charger minus goes to GND and scooter minus. NO is empty." loading="lazy" decoding="async"></a>
+<figcaption>Sheet 1. Tap to open it full size.</figcaption>
+</figure>
+<div class="scroll"><table>
+<tr><th>Module terminal</th><th>Goes to</th></tr>
+<tr><td><b>Power+</b></td><td>charger +</td></tr>
+<tr><td><b>Volt+</b></td><td>charger +</td></tr>
+<tr><td><b>COM</b></td><td>charger +</td></tr>
+<tr><td><b>GND</b></td><td>charger −</td></tr>
+<tr><td><b>NC</b></td><td>scooter +</td></tr>
+<tr><td><b>NO</b></td><td>nothing</td></tr>
+</table></div>
+
+<h2>Build it</h2>
+<h3>1. Cut and identify the wires</h3>
+<p>Unplug the charger from the wall and the scooter. Wait for its light to go out, then check that the output reads about 0 V. Cut the output cord near the brick, leaving enough on both sides to work with, and strip the ends.</p>
+<p>Use the meter’s continuity mode to match each wire on the plug side to the plug’s + and − contacts. For the charger side, keep the bare ends apart, plug into the wall briefly and read the polarity with the meter. Unplug again before going on. Don’t trust wire colours alone.</p>
+<h3>2. Lay down the hook-and-loop</h3>
+<figure class="">
+<a href="img/03-hook-and-loop.webp"><img src="img/03-hook-and-loop.webp" width="1600" height="1066" alt="Four strips of white hook-and-loop tape on the back of the charger brick." loading="lazy" decoding="async"></a>
+<figcaption>Two long strips for the module, two short ones for the connectors.</figcaption>
+</figure>
+<h3>3. Mount the connectors and bring in the charger</h3>
+<p>Charger + goes into the single side of the 3-out connector. Charger − goes into the single side of the 2-out connector.</p>
+<figure class="tall">
+<a href="img/04-lever-connectors.webp"><img src="img/04-lever-connectors.webp" width="1066" height="1600" alt="Two grey lever connectors with orange levers on the charger, black wire into the left one and red into the right one." loading="lazy" decoding="async"></a>
+<figcaption>Black into the 1-in, 2-out connector on the left. Red into the 1-in, 3-out on the right.</figcaption>
+</figure>
+<h3>4. Wire the module</h3>
+<p>Three reds from the + connector go to Power+, Volt+ and COM. Scooter + goes to NC. From the − connector, one black goes to GND and the other is scooter −. Tug every wire. No loose strands should reach the next terminal.</p>
+<figure class="tall">
+<a href="img/05-wired-module.webp"><img src="img/05-wired-module.webp" width="1066" height="1600" alt="The open relay module with red wires on COM, NC, Power+ and Volt+ and a black wire on GND." loading="lazy" decoding="async"></a>
+<figcaption>With the display at the top, as here, the upper row reads NO, COM, NC and the lower row reads Power+, GND, Volt+. Photo retouched to show the final wiring.</figcaption>
+</figure>
+<figure class="wide sheet">
+<a href="img/sheet-2-terminals-and-settings.svg"><img src="img/sheet-2-terminals-and-settings.svg" width="1200" height="690" alt="The module cover with each terminal labelled by where it connects, beside a table of settings and the plug-in order." loading="lazy" decoding="async"></a>
+<figcaption>Sheet 2. The cover the other way up, with the settings beside it.</figcaption>
+</figure>
+<h3>5. Close it up</h3>
+<p>Fit the cover before you power it. The screw terminals carry the full charger voltage.</p>
+<figure class="tall">
+<a href="img/06-cover-on.webp"><img src="img/06-cover-on.webp" width="1066" height="1600" alt="The module with its cover on, mounted on the charger below the lever connectors." loading="lazy" decoding="async"></a>
+<figcaption>Cover on, display still dark.</figcaption>
+</figure>
+<h2>Settings</h2>
+<p>Leave the scooter disconnected and plug in the wall. The display should read about 54.6 V. Then set, in this order:</p>
+<div class="scroll"><table>
+<tr><th>Screen</th><th>Set to</th><th>Why</th></tr>
+<tr><td>Upper limit</td><td><b>52.4</b></td><td>Charging stops above this.</td></tr>
+<tr><td>Lower limit</td><td><b>45.0</b></td><td>The relay lets go below this. It isn’t reached after a cutoff.</td></tr>
+<tr><td>Correction</td><td>meter − display</td><td>Makes the display agree with your multimeter, up to ±0.5 V.</td></tr>
+<tr><td>Display off</td><td><b>d-0</b></td><td>Always on. Use d-9 later if you want it dark after nine minutes.</td></tr>
+<tr><td>Mode</td><td><b>ON H</b></td><td>The relay turns on, and opens NC, when voltage is high.</td></tr>
+</table></div>
+<p>A short press on SET enters settings and moves to the next digit. ENTER changes the digit. A last SET saves.</p>
+<h3>Where 52.4 comes from</h3>
+<p>A typical cell of this kind rests at about 3.98 V when it is 80% full. Thirteen of them make 51.7 V. While charging, resistance in the battery and wiring lifts the reading by roughly 0.45 to 0.7 V, which gives about 52.4 V. It’s an estimate to start from. You will tune it below.</p>
+
+<h2>Test it before you trust it</h2>
+<ol>
+<li><b>No scooter.</b> With the wall plugged in, the display is above 52.4, so the relay should click on and stay on. In the build pictured, it tripped at 54.8 V.</li>
+<li><b>Polarity.</b> Unplug the wall and let the display go dark. With the scooter still disconnected, check for continuity from charger + to the + contact of the scooter plug. It should beep. Between + and − there should be no lasting beep. A short one is just a capacitor charging.</li>
+<li><b>Charging.</b> Plug in the scooter, then the wall. The charger’s light should turn red and the display should drop to the battery’s voltage.</li>
+<li><b>Forced cutoff.</b> While it charges, set the upper limit 1 V below the reading. The relay should click, and the display should jump to about 54.7 V and stay there. Watch it for five minutes. If it clicks on and off, unplug it and don’t use it.</li>
+<li><b>Put the upper limit back to 52.4.</b></li>
+</ol>
+<figure class="tall">
+<a href="img/07-charging.webp"><img src="img/07-charging.webp" width="1066" height="1600" alt="The module display reading 48.5 volts while charging." loading="lazy" decoding="async"></a>
+<figcaption>Charging: the display follows the battery, here at 48.5 V.</figcaption>
+</figure>
+<h2>Using it</h2>
+<ul>
+<li><b>To charge:</b> scooter first, then the wall.</li>
+<li><b>To finish:</b> wall first, then the scooter.</li>
+<li><b>If you plug in the wall first,</b> the module trips straight away and the scooter won’t charge. Unplug both, wait for the display to go dark and start again.</li>
+<li><b>First week:</b> compare the scooter’s battery percentage each morning. Above 82%, lower the limit by 0.2 V. Below 78%, raise it by 0.2 V.</li>
+<li><b>Before a long ride:</b> set the upper limit to 56.0. The module never trips, and the charger fills the battery to 100% as usual. Set it back to 52.4 afterwards.</li>
+<li><b>Every month or so,</b> do one full charge so the pack’s own electronics can balance the cells.</li>
+</ul>
+
+<h2>How it stays off</h2>
+<figure class="wide sheet">
+<a href="img/sheet-3-how-it-holds.svg"><img src="img/sheet-3-how-it-holds.svg" width="1200" height="700" alt="Chart of the display reading rising to 52.4 volts, then jumping to about 54.7 volts and holding there after the relay opens." loading="lazy" decoding="async"></a>
+<figcaption>Sheet 3. The sense wire’s position is the whole trick.</figcaption>
+</figure>
+<p>This module turns its relay off again when voltage falls, so you might expect it to stop, start and stop all night. It doesn’t, because it measures the charger’s side of the relay. Once the scooter is disconnected, the charger sits at its idle voltage of about 54.7 V. That is above the limit, so the relay holds until you pull the wall plug.</p>
+<p>If the module itself loses power or fails with the relay at rest, the scooter charges to 100%, as it would with the stock charger. The battery’s own protection still applies.</p>
+
+<h2>Take it with you</h2>
+<ul>
+<li><a href="stop-at-80-drawings.pdf">All three drawings as a PDF</a></li>
+<li><a href="https://github.com/rathanme/builds/tree/main/stop-at-80">The guide, parts list and drawing source on GitHub</a></li>
+</ul>
+
+<div class="made"><p>Built and photographed by Rathan. Claude helped plan the wiring, drew the three sheets and drafted this page. The drawings, photos and text are free to reuse with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>More on charge limits: <a href="https://support.apple.com/en-us/108055">Apple</a>, <a href="https://www.tesla.com/support/range">Tesla</a>.</p></div>
+</main>
+</body>
+</html>

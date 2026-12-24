@@ -1,0 +1,8 @@
+qty,part,spec,note
+1,Voltage relay module,"""A30 Controller"" cover; DC 0-99.9 V range; 6-80 V supply; NO/COM/NC relay","Sold as ""DC 0-99.9V voltage monitor relay module"""
+1,Lever connector,"1 in, 3 out",Charger +
+1,Lever connector,"1 in, 2 out",Charger -
+3,"Hookup wire, red",short,"Power+, Volt+, COM"
+1,"Hookup wire, black",short,GND
+4,Hook-and-loop strip,cut to fit,Two long and two short
+1,Inline fuse and holder,"2-3 A, 60 V DC or higher",Optional; not in the build pictured

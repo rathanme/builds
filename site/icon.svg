@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+  .bg{fill:#f4f1ea} .ink{fill:#232420}
+  @media (prefers-color-scheme: dark){ .bg{fill:#232420} .ink{fill:#f4f1ea} }
+</style>
+<rect class="bg" width="64" height="64" rx="14"/>
+<text x="32" y="44" font-family="Menlo,Consolas,monospace" font-size="34" font-weight="700"
+  text-anchor="middle" fill="#ab4d27">|&gt;</text>
+</svg>

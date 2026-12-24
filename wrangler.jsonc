@@ -1,0 +1,8 @@
+{
+  // Static site for builds.rathan.me. Deploy: npx wrangler deploy
+  "name": "rathan-builds",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" },
+  "workers_dev": false,
+  "routes": [{ "pattern": "builds.rathan.me", "custom_domain": true }]
+}
