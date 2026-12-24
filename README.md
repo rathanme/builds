@@ -8,4 +8,4 @@ Personal electronics projects, written up so you can build them too. Live at [bu
 
 `site/` is the website, plain HTML and CSS with no build step. Each build has its own folder with a short guide, a parts list and the source for its drawings.
 
-Text, drawings and photos: [CC BY 4.0](LICENSE). Font: Recursive, under the SIL Open Font License (`site/styles/fonts/`).
+Text, drawings and photos: [CC BY-NC 4.0](LICENSE). Font: Recursive, under the SIL Open Font License (`site/styles/fonts/`).

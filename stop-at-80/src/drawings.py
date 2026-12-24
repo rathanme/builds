@@ -19,7 +19,7 @@ def sheet(name,title,sub,n,H,body,desc):
        f'<title>{title}</title><desc>{desc}</desc><rect width="{W}" height="{H}" fill="#fff"/>'
        +T(40,38,"BUILDS.RATHAN.ME",13,700,c=NAVY)+T(W-40,38,f"STOP AT 80 · SHEET {n} OF 3",13,700,"end",NAVY)+L(f"M40 50 H{W-40}",NAVY,2)
        +T(40,90,title,28,700)+T(40,116,sub,16,c="#444")+body+L(f"M40 {H-36} H{W-40}",GRID,1)
-       +T(40,H-14,"For a 13S pack and a 54.6 V charger. Meter every wire: colours can differ.",13,c="#555")+T(W-40,H-14,"CC BY 4.0",13,a="end",c="#555")+'</svg>')
+       +T(40,H-14,"For a 13S pack and a 54.6 V charger. Meter every wire: colours can differ.",13,c="#555")+T(W-40,H-14,"CC BY-NC 4.0",13,a="end",c="#555")+'</svg>')
     open(os.path.join(OUT,name),"w").write(s)
 
 # ── sheet 1: wiring ───────────────────────────────────────────
