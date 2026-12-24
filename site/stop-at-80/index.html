@@ -69,7 +69,7 @@
 <h2>Wiring</h2>
 <figure class="wide sheet">
 <a href="img/sheet-1-wiring.svg"><img src="img/sheet-1-wiring.svg" width="1200" height="850" alt="Wiring diagram. Charger plus feeds Power+, Volt+ and COM. NC goes to scooter plus. Charger minus goes to GND and scooter minus. NO is empty." loading="lazy" decoding="async"></a>
-<figcaption>Sheet 1. Tap to open it full size.</figcaption>
+<figcaption>Sheet 1. <span class="swipe">Swipe sideways to see it all.</span> Tap it for the full-size drawing.</figcaption>
 </figure>
 <div class="scroll"><table>
 <tr><th>Module terminal</th><th>Goes to</th></tr>
@@ -86,8 +86,8 @@
 <p>Unplug the charger from the wall and the scooter. Wait for its light to go out, then check that the output reads about 0 V. Cut the output cord near the brick, leaving enough on both sides to work with, and strip the ends.</p>
 <p>Use the meter’s continuity mode to match each wire on the plug side to the plug’s + and − contacts. For the charger side, keep the bare ends apart, plug into the wall briefly and read the polarity with the meter. Unplug again before going on. Don’t trust wire colours alone.</p>
 <h3>2. Lay down the hook-and-loop</h3>
-<figure class="">
-<a href="img/03-hook-and-loop.webp"><img src="img/03-hook-and-loop.webp" width="1600" height="1066" alt="Four strips of white hook-and-loop tape on the back of the charger brick." loading="lazy" decoding="async"></a>
+<figure class="tall">
+<a href="img/03-hook-and-loop-v2.webp"><img src="img/03-hook-and-loop-v2.webp" width="1066" height="1600" alt="Four strips of white hook-and-loop tape on the back of the charger brick." loading="lazy" decoding="async"></a>
 <figcaption>Two long strips for the module, two short ones for the connectors.</figcaption>
 </figure>
 <h3>3. Mount the connectors and bring in the charger</h3>
@@ -105,7 +105,7 @@
 <div class="note"><p><b>A note on this photo.</b> So I did a minor goof. In the version I originally took a photo of, I had switched the NC and NO pins. The unit’s currently plugged in and charging, and I didn’t want to unplug it and retake photos. So I’ve masked and redrawn the pins to what they actually are after I switched them, so as not to confuse people and make them wire it wrong the way I did.</p></div>
 <figure class="wide sheet">
 <a href="img/sheet-2-terminals-and-settings.svg"><img src="img/sheet-2-terminals-and-settings.svg" width="1200" height="690" alt="The module cover with each terminal labelled by where it connects, beside a table of settings and the plug-in order." loading="lazy" decoding="async"></a>
-<figcaption>Sheet 2. The cover the other way up, with the settings beside it.</figcaption>
+<figcaption>Sheet 2. <span class="swipe">Swipe sideways to see it all.</span> The cover the other way up, with the settings beside it.</figcaption>
 </figure>
 <h3>5. Close it up</h3>
 <p>Fit the cover before you power it. The screw terminals carry the full charger voltage.</p>
@@ -152,7 +152,7 @@
 <h2>How it stays off</h2>
 <figure class="wide sheet">
 <a href="img/sheet-3-how-it-holds.svg"><img src="img/sheet-3-how-it-holds.svg" width="1200" height="700" alt="Chart of the display reading rising to 52.4 volts, then jumping to about 54.7 volts and holding there after the relay opens." loading="lazy" decoding="async"></a>
-<figcaption>Sheet 3. The sense wire’s position is the whole trick.</figcaption>
+<figcaption>Sheet 3. <span class="swipe">Swipe sideways to see it all.</span> The sense wire’s position is the whole trick.</figcaption>
 </figure>
 <p>This module turns its relay off again when voltage falls, so you might expect it to stop, start and stop all night. It doesn’t, because it measures the charger’s side of the relay. Once the scooter is disconnected, the charger sits at its idle voltage of about 54.7 V. That is above the limit, so the relay holds until you pull the wall plug.</p>
 <p>If the module itself loses power or fails with the relay at rest, the scooter charges to 100%, as it would with the stock charger. The battery’s own protection still applies.</p>

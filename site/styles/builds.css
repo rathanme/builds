@@ -27,3 +27,12 @@ th{font-weight:650;color:var(--ink-soft)}
 .card:hover{border-color:var(--coral)}.card img{display:block;width:100%;height:auto}
 .card div{padding:1.1rem 1.3rem 1.3rem}.card h2{margin:0 0 .3rem}.card p{margin:0;color:var(--ink-soft)}
 :focus-visible{outline:3px solid var(--fn);outline-offset:3px}
+.swipe{display:none}
+@media (max-width:760px){
+  /* drawings keep a readable size and scroll sideways inside their own frame */
+  figure.sheet a{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:10px;background:#fff}
+  figure.sheet img{width:900px;max-width:none;border:0}
+  .swipe{display:inline}
+  h2{margin-top:2.6rem}
+  .note{padding:.9rem 1rem}
+}
